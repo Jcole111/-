@@ -81,6 +81,7 @@ writeFileSync(join(bossTarget, '平台接入前置条件说明.md'), `# 小红�
 老板日常只需要理解：权限通过后，开发者把平台消息接到系统里，系统就能按配置生成回复、人工确认或自动回复。
 `, 'utf8');
 copyIfExists('小红书抖音平台接入图文教程.md', bossTarget);
+copyIfExists('企业试运行版后台账号.md', bossTarget);
 writeFileSync(join(bossTarget, '向量知识库说明.md'), `# 向量知识库说明
 
 ## 它解决什么问题

@@ -1,7 +1,8 @@
-node_modules/
+﻿node_modules/
 .env
-.env.*
+.env*
 .vercel/
 .port
 .DS_Store
 *.log
+企业试运行版后台账号.*

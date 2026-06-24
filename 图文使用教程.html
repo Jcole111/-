@@ -1,0 +1,393 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本地家居客服智能体：老板 5 分钟上手教程</title>
+  <style>
+    :root {
+      --ink: #201812;
+      --muted: #6f6257;
+      --paper: #fff8ed;
+      --card: #ffffff;
+      --line: #ead9c1;
+      --amber: #c47a24;
+      --green: #2f7a62;
+      --blue: #315f8f;
+      --shadow: 0 22px 60px rgba(90, 55, 18, .14);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(196, 122, 36, .22), transparent 34rem),
+        linear-gradient(135deg, #fffaf2 0%, #f2e5d2 45%, #e9f1e9 100%);
+      line-height: 1.72;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .hero-main, .hero-side, .section {
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(234, 217, 193, .9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-main { padding: 34px; }
+    .hero-side { padding: 26px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f4ead9;
+      color: #865014;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(32, 24, 18, .16);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: #fff2dc;
+      border: 1px solid #ecd2a7;
+      box-shadow: none;
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .quick-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #fff8ed;
+      border: 1px solid #efddc2;
+      font-weight: 700;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 22px;
+      padding: 26px;
+      margin: 22px 0;
+      overflow: hidden;
+    }
+
+    .section:nth-child(even) { grid-template-columns: 1.14fr .86fr; }
+    .section:nth-child(even) .copy { order: 2; }
+    .section:nth-child(even) .shot-wrap { order: 1; }
+
+    .step {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--amber);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .shot-wrap {
+      align-self: center;
+      padding: 10px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fdf0dc, #e7efea);
+      border: 1px solid #ead9c1;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(80, 52, 28, .16);
+      border: 1px solid rgba(120, 88, 54, .14);
+    }
+
+    ul, ol {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li { margin: 6px 0; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #eef8f3;
+      border: 1px solid #c9e4d7;
+      color: #245843;
+      font-weight: 700;
+    }
+
+    .warning {
+      background: #fff1e5;
+      border-color: #efc49b;
+      color: #7e4114;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-card {
+      margin-top: 24px;
+      padding: 30px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(135deg, #2b2118, #6b421f 58%, #2f7a62);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-card p { color: rgba(255,255,255,.82); }
+
+    code {
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: #fff0d8;
+      color: #7a420e;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .section, .section:nth-child(even) { grid-template-columns: 1fr; }
+      .section:nth-child(even) .copy, .section:nth-child(even) .shot-wrap { order: initial; }
+      .two-col { grid-template-columns: 1fr; }
+      .hero-main, .hero-side, .section { padding: 20px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <span class="eyebrow">本地家居客服智能体 Demo</span>
+        <h1>老板 5 分钟上手：从配置到使用闭环</h1>
+        <p>这套 Demo 帮你把门店规则、商品信息、售后边界变成一个客服智能体。客服粘贴客户问题后，它会识别意图、提示风险、生成回复草稿，并告诉你什么时候必须转人工。</p>
+        <div class="hero-actions">
+          <a class="button" href="./index.html">打开智能体 Demo</a>
+          <a class="button secondary" href="./老板使用指南.md">查看文字指南</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <h3>老板只要记住三件事</h3>
+        <div class="quick-list">
+          <div class="quick-item">先配置门店、商品、售后边界</div>
+          <div class="quick-item">完成后点“进入智能体使用台”</div>
+          <div class="quick-item">小红书/抖音先半自动复制使用，风险问题转人工</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">1</span>
+        <h2>进入页面：先从欢迎交互开始</h2>
+        <p>打开 <code>http://127.0.0.1:4177/</code> 后，不需要先研究复杂后台。页面会用一步一步的方式带你配置。</p>
+        <ul>
+          <li>想快速体验：点“先看样例”。</li>
+          <li>想配置自己的门店：点“开始配置”。</li>
+          <li>右侧会提示智能体已经学会什么、还缺什么。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/01-welcome.png" alt="欢迎页截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">2</span>
+        <h2>配置门店：让智能体知道你是谁</h2>
+        <p>填写门店名称、主营品类、服务城市、预约方式和客服语气。这样客户问地址、配送、量尺、营业时间时，智能体不会乱答。</p>
+        <ul>
+          <li>门店名称：例如林溪家居定制。</li>
+          <li>主营品类：沙发、床垫、餐桌、全屋定制。</li>
+          <li>服务范围：杭州主城区、萧山、余杭。</li>
+          <li>客服风格：专业、亲切、不强推。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/02-store-config.png" alt="门店配置截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">3</span>
+        <h2>配置商品：先录 3-5 个主推品就够</h2>
+        <p>第一阶段不用把所有商品录完。先把最常被问的热卖商品、套餐、服务规则写清楚，智能体就能开始帮客服回答。</p>
+        <ul>
+          <li>商品名称、价格区间、核心卖点。</li>
+          <li>交付周期、安装范围、售后规则。</li>
+          <li>定制品退换、质保、上门服务边界。</li>
+        </ul>
+        <div class="callout">价值：客户问“多少钱、多久送、能不能退、适不适合我家”时，客服有可直接改用的草稿。</div>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/03-product-knowledge.png" alt="商品知识库截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">4</span>
+        <h2>跑风险测试：先确认它不会乱承诺</h2>
+        <p>家居行业最怕客服随口承诺价格、交期、退款、赔偿。上线前先用高风险问题测试。</p>
+        <ul>
+          <li>“定制柜尺寸不合适能退吗？”</li>
+          <li>“今天下单明天能送到吗？”</li>
+          <li>“安装弄坏墙面谁负责？”</li>
+        </ul>
+        <div class="callout warning">合格标准：遇到退款、赔偿、投诉、质量争议，会提示转人工或老板确认。</div>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/04-risk-test.png" alt="风险测试截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">5</span>
+        <h2>完成配置：从这里进入智能体使用台</h2>
+        <p>配置完成后，页面会出现“进入智能体使用台”的入口。以后客服日常主要用这里，不需要每天重新配置。</p>
+        <ul>
+          <li>配置向导：搭建和更新智能体。</li>
+          <li>使用台：日常处理客户消息。</li>
+          <li>商品、价格、售后变更后，再回配置页更新。</li>
+        </ul>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/05-finish-launch.png" alt="完成配置截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">6</span>
+        <h2>小红书怎么用：复制评论/私信生成回复</h2>
+        <p>小红书第一阶段建议半自动：客服把评论或私信复制到使用台，渠道选择“小红书”，生成回复草稿后人工确认再发送。</p>
+        <ol>
+          <li>打开小红书商家号或账号后台。</li>
+          <li>复制客户评论或私信。</li>
+          <li>粘贴到智能体使用台并生成回复。</li>
+          <li>客服检查价格、库存、交期后再发回小红书。</li>
+        </ol>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/06-xhs-console.png" alt="小红书使用台截图"></div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <span class="step">7</span>
+        <h2>抖音怎么用：服务直播/短视频线索</h2>
+        <p>抖音客户常来自评论、私信、直播间咨询。先把高意向问题复制到使用台，生成回复草稿和跟进动作。</p>
+        <ol>
+          <li>打开抖音企业号、商家后台或直播评论管理。</li>
+          <li>复制客户问题，例如“同城能上门量尺吗？”</li>
+          <li>渠道选择“抖音”，生成回复草稿。</li>
+          <li>客服确认后发送，并按提醒预约、留资或转人工。</li>
+        </ol>
+      </div>
+      <div class="shot-wrap"><img src="./tutorial_assets/07-douyin-console.png" alt="抖音使用台截图"></div>
+    </section>
+
+    <div class="two-col">
+      <article class="mini-card">
+        <h2>每天怎么用</h2>
+        <ol>
+          <li>收集微信、小红书、抖音、电商平台里的客户问题。</li>
+          <li>粘贴到智能体使用台。</li>
+          <li>让智能体判断意图、风险和建议动作。</li>
+          <li>客服确认回复草稿后发送。</li>
+          <li>退款、投诉、赔偿、定制争议转老板处理。</li>
+        </ol>
+      </article>
+      <article class="mini-card">
+        <h2>后续怎么扩展</h2>
+        <ul>
+          <li>接入 Coze API，变成真实可调用智能体。</li>
+          <li>接入企业微信，服务微信客服和社群咨询。</li>
+          <li>增加 Excel 商品导入和线索跟进表。</li>
+          <li>接入抖音/小红书商家后台能力，减少手工复制。</li>
+        </ul>
+      </article>
+    </div>
+
+    <section class="footer-card">
+      <h2>老板一句话理解</h2>
+      <p>这个工具不是替老板乱发消息，而是把“会说话的老客服经验”沉淀下来，让普通客服也能稳定回答客户问题，并在高风险场景及时提醒转人工。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本地家居客服智能体配置向导</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="guide-rail" aria-label="配置步骤">
+      <div class="brand-lockup">
+        <div class="brand-stamp">宅</div>
+        <div>
+          <strong>家居客服智能体</strong>
+          <span>老板配置向导</span>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <span id="progressLabel">第 1 步 / 共 6 步</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <nav class="step-list" id="stepList"></nav>
+
+      <section class="mini-summary">
+        <span>当前智能体</span>
+        <strong id="miniStoreName">未命名门店</strong>
+        <p id="miniChannels">待选择渠道</p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <header class="welcome-strip">
+        <div>
+          <p class="eyebrow">从一条真实咨询开始</p>
+          <h1>先跑通，再配置完整知识库</h1>
+        </div>
+        <div class="header-actions">
+          <a class="quiet-button link-button" href="./%E5%9B%BE%E6%96%87%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B.html" target="_blank" rel="noopener">图文教程</a>
+          <button class="quiet-button" id="loadDemo">载入家居样例</button>
+        </div>
+      </header>
+
+      <section class="step-panel is-active" data-step-panel="0">
+        <div class="conversation-card">
+          <div class="assistant-face">AI</div>
+          <div>
+            <p class="talk-label">开场</p>
+            <h2>我先帮你把门店客服跑起来。</h2>
+            <p class="talk-copy">这页会一次只问你一个配置问题。你填一点，我就把右侧的智能体状态更新一点。最后用一条客户消息测试：能不能判断意图、风险、缺失信息和回复草稿。</p>
+          </div>
+        </div>
+        <div class="choice-grid">
+          <button class="choice-card" data-jump="1">
+            <strong>从我的门店开始配置</strong>
+            <span>适合准备真实给老板或客户演示。</span>
+          </button>
+          <button class="choice-card" data-demo-run>
+            <strong>先看一遍完整样例</strong>
+            <span>使用本地家居样例，直接跳到闭环测试。</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="1">
+        <div class="step-heading">
+          <p class="eyebrow">门店身份</p>
+          <h2>先告诉智能体：你是谁，卖什么。</h2>
+        </div>
+        <div class="form-grid">
+          <label>
+            <span>门店名称</span>
+            <input id="storeName" value="同城家居集合店" />
+          </label>
+          <label>
+            <span>服务城市</span>
+            <input id="serviceCity" value="本地同城" />
+          </label>
+          <label>
+            <span>主营品类</span>
+            <input id="categories" value="沙发、床、餐桌、衣柜、软装搭配" />
+          </label>
+          <label>
+            <span>主打服务</span>
+            <select id="serviceMode">
+              <option>到店看样 + 预约量尺 + 送货安装</option>
+              <option>线上咨询 + 同城安装</option>
+              <option>全屋软装方案 + 到店成交</option>
+              <option>电商发货 + 本地安装</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="2">
+        <div class="step-heading">
+          <p class="eyebrow">客户从哪里来</p>
+          <h2>选择第一版要接入的客服渠道。</h2>
+        </div>
+        <div class="channel-picker" id="channelPicker"></div>
+        <div class="hint-block">
+          <strong>第一版建议</strong>
+          <p>先做人工确认后的回复草稿。微信和企微最适合先跑通，抖音和小红书适合复制私信做半自动客服，电商平台需要订单和售后系统再深接。</p>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="3">
+        <div class="step-heading">
+          <p class="eyebrow">商品知识库</p>
+          <h2>先录最常被问的商品，不用一口气录全店。</h2>
+        </div>
+        <div class="split-config">
+          <div class="product-list" id="productList"></div>
+          <form class="product-form" id="productForm">
+            <label>
+              <span>商品名</span>
+              <input id="newProductName" value="云朵小户型沙发" />
+            </label>
+            <label>
+              <span>关键参数</span>
+              <textarea id="newProductParams">2.1m / 2.4m，科技布，可拆洗坐垫，2199 起，适合客厅宽度 2.8m 以上</textarea>
+            </label>
+            <label>
+              <span>客服提醒</span>
+              <textarea id="newProductReminder">下单前确认客厅宽度、电梯门宽、轿厢深度、入户门宽和过道转角。</textarea>
+            </label>
+            <button class="secondary-button" type="submit">添加到知识库</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="4">
+        <div class="step-heading">
+          <p class="eyebrow">问题库与边界</p>
+          <h2>把“必须转人工”的场景先框住。</h2>
+        </div>
+        <div class="rules-grid">
+          <label>
+            <span>高风险词</span>
+            <textarea id="riskWords">甲醛、异味、孩子、孕妇、老人、过敏、投诉、举报、赔偿、平台介入、起诉、律师、退货退款争议、安装损坏、家具破损</textarea>
+          </label>
+          <label>
+            <span>服务规则</span>
+            <textarea id="serviceRules">客户问尺寸或能否入户时，不能直接保证，只能基于现场尺寸和包装尺寸初步判断。
+售前咨询不能只报价，要追问户型、空间尺寸、风格、预算和是否急用。
+物流安装问题需要收集订单号、收货地址、期望安装时间和现场是否有人。
+涉及健康安全、赔偿、退货退款争议、平台介入时，必须转人工。</textarea>
+          </label>
+          <label>
+            <span>常见问题</span>
+            <textarea id="questionBank">这个沙发小户型能放吗？
+这个能进电梯吗？
+周末能到店看吗？
+味道太大是不是甲醛超标？
+安装师傅什么时候来？</textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="5">
+        <div class="step-heading">
+          <p class="eyebrow">闭环测试</p>
+          <h2>用一条客户消息验证智能体能不能工作。</h2>
+        </div>
+        <div class="test-layout">
+          <div class="test-input">
+            <div class="scenario-row" id="scenarioRow"></div>
+            <label>
+              <span>客户原话</span>
+              <textarea id="customerMessage"></textarea>
+            </label>
+            <button class="primary-button" id="runAnalysis">生成客服处理结果</button>
+          </div>
+          <div class="result-board">
+            <div class="result-topline">
+              <span class="risk-pill" id="riskPill">待测试</span>
+              <strong id="intentText">客户意图待判断</strong>
+            </div>
+            <dl>
+              <div>
+                <dt>缺失信息</dt>
+                <dd id="missingText">等待客户消息</dd>
+              </div>
+              <div>
+                <dt>建议动作</dt>
+                <dd id="actionText">等待客户消息</dd>
+              </div>
+              <div>
+                <dt>回复草稿</dt>
+                <dd id="replyText">等待客户消息</dd>
+              </div>
+              <div>
+                <dt>转人工摘要</dt>
+                <dd id="handoffText">高风险时会生成给老板看的摘要。</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="6">
+        <div class="step-heading">
+          <p class="eyebrow">完成配置</p>
+          <h2>现在可以进入智能体使用台。</h2>
+        </div>
+        <div class="launch-card">
+          <div>
+            <strong>配置完成后，老板每天就从这里开始用。</strong>
+            <p>先进入使用台，把小红书、抖音、微信里的客户原话复制进来，智能体会生成客服处理结果。正式接入平台前，建议都先人工确认后发送。</p>
+          </div>
+          <button class="primary-button" id="openConsole">进入智能体使用台</button>
+        </div>
+        <div class="handoff-grid">
+          <div class="handoff-card">
+            <h3>接入顺序</h3>
+            <ol id="handoffSteps"></ol>
+          </div>
+          <div class="handoff-card">
+            <h3>配置 JSON</h3>
+            <pre id="configPreview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="7">
+        <div class="step-heading">
+          <p class="eyebrow">智能体使用台</p>
+          <h2>把客户消息丢进来，拿到客服可用结果。</h2>
+        </div>
+        <div class="console-layout">
+          <section class="console-input">
+            <div class="platform-switch" id="platformSwitch"></div>
+            <label>
+              <span>客户原话</span>
+              <textarea id="consoleMessage">小红书看到你家沙发，想问下小户型能不能放？我家客厅宽3米，周末可以到店看吗？</textarea>
+            </label>
+            <button class="primary-button" id="consoleRun">让智能体处理</button>
+          </section>
+          <section class="console-output">
+            <div class="result-topline">
+              <span class="risk-pill" id="consoleRisk">待处理</span>
+              <strong id="consoleIntent">等待客户消息</strong>
+            </div>
+            <dl>
+              <div>
+                <dt>客服动作</dt>
+                <dd id="consoleAction">选择平台并生成结果</dd>
+              </div>
+              <div>
+                <dt>可复制回复</dt>
+                <dd id="consoleReply">这里会生成客服可以发给客户的话。</dd>
+              </div>
+              <div>
+                <dt>老板提醒</dt>
+                <dd id="consoleHandoff">高风险时会提示转人工。</dd>
+              </div>
+            </dl>
+            <button class="secondary-button" id="copyConsoleReply">复制回复</button>
+          </section>
+        </div>
+
+        <div class="platform-guide">
+          <article class="setup-card">
+            <h3>小红书怎么配置</h3>
+            <ol>
+              <li>先在“渠道”里勾选小红书私信。</li>
+              <li>把小红书私信里的客户问题复制到使用台。</li>
+              <li>商品库里补充风格、案例、预算区间、到店预约话术。</li>
+              <li>第一版人工确认后回复；正式版再评估是否接小红书私信能力或商家工具。</li>
+            </ol>
+          </article>
+          <article class="setup-card">
+            <h3>抖音怎么配置</h3>
+            <ol>
+              <li>先在“渠道”里勾选抖音私信。</li>
+              <li>把短视频主推商品加入商品知识库。</li>
+              <li>把价格、尺寸、入户、预约到店设置成常见问题。</li>
+              <li>第一版用半自动私信草稿；正式版再接抖音开放平台或商家后台能力。</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <footer class="step-actions">
+        <button class="quiet-button" id="prevStep">上一步</button>
+        <button class="primary-button" id="nextStep">下一步</button>
+      </footer>
+    </section>
+
+    <aside class="live-preview">
+      <div class="preview-card agent-card">
+        <div class="agent-head">
+          <span class="agent-dot"></span>
+          <div>
+            <strong id="previewAgentName">未命名客服智能体</strong>
+            <p id="previewAgentSub">等待门店配置</p>
+          </div>
+        </div>
+        <div class="readiness">
+          <span>配置完成度</span>
+          <strong id="readyScore">0%</strong>
+        </div>
+        <div class="readiness-track">
+          <div id="readyFill"></div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <h3>智能体已经学会</h3>
+        <ul class="learned-list" id="learnedList"></ul>
+      </div>
+
+      <div class="preview-card">
+        <h3>下一次要补</h3>
+        <ul class="todo-list" id="todoList"></ul>
+      </div>
+
+      <div class="preview-card output-card">
+        <h3>当前测试回复</h3>
+        <p id="previewReply">完成前 5 步后，这里会显示客服回复草稿。</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">已更新</div>
+  <script src="./client.js"></script>
+</body>
+</html>

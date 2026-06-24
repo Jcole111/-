@@ -1,0 +1,21 @@
+{
+  "name": "local-home-customer-service-agent-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vercel dev --listen 4177",
+    "serve": "node local-server.mjs",
+    "test": "node --test tests",
+    "pack:deliverable": "node scripts/pack-deliverable.mjs",
+    "db:init": "node scripts/init-db.mjs",
+    "pack:two": "node scripts/pack-two-deliverables.mjs"
+  },
+  "devDependencies": {
+    "@vercel/node": "latest",
+    "vercel": "latest"
+  },
+  "dependencies": {
+    "pg": "^8.22.0"
+  }
+}

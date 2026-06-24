@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客服智能体后台管理</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">企业试点版</p>
+        <h1>本地商家客服智能体后台</h1>
+        <p>保存门店配置、知识库、语气风格、平台接入规则和对话历史。真实小红书/抖音接口接入前，可先用模拟消息跑通流程。</p>
+      </div>
+      <nav>
+        <a href="/">返回演示页</a>
+        <button id="logoutBtn" class="ghost" hidden>退出登录</button>
+      </nav>
+    </header>
+
+    <section id="authPanel" class="card auth-grid">
+      <div>
+        <h2>登录</h2>
+        <label>邮箱<input id="loginEmail" type="email" value="owner@example.com"></label>
+        <label>密码<input id="loginPassword" type="password" value="12345678"></label>
+        <button id="loginBtn">登录后台</button>
+      </div>
+      <div>
+        <h2>注册</h2>
+        <label>老板/门店名<input id="registerName" value="本地家居老板"></label>
+        <label>邮箱<input id="registerEmail" type="email" value="owner@example.com"></label>
+        <label>密码<input id="registerPassword" type="password" value="12345678"></label>
+        <button id="registerBtn" class="secondary">创建账号</button>
+      </div>
+    </section>
+
+    <section id="appPanel" hidden>
+      <div class="grid two">
+        <section class="card">
+          <h2>智能体基础配置</h2>
+          <label>智能体名称<input id="agentName"></label>
+          <label>角色设定<textarea id="rolePrompt" rows="4"></textarea></label>
+          <label>商品/门店结构化知识 JSON<textarea id="knowledgeBase" rows="8"></textarea></label>
+          <label>回复规则 JSON<textarea id="replyRules" rows="6"></textarea></label>
+          <label>高风险词，一行一个<textarea id="riskWords" rows="5"></textarea></label>
+          <label>默认语气<select id="defaultTone"></select></label>
+          <button id="saveConfigBtn">保存配置</button>
+        </section>
+
+        <section class="card">
+          <h2>语气风格</h2>
+          <div id="toneList" class="list"></div>
+          <h3>新增自定义语气</h3>
+          <label>名称<input id="toneName" placeholder="例如：高端定制顾问型"></label>
+          <label>描述<input id="toneDescription" placeholder="适合高客单价客户"></label>
+          <label>Prompt<textarea id="tonePrompt" rows="4" placeholder="语气克制、有审美判断，先确认空间尺寸和预算..."></textarea></label>
+          <button id="createToneBtn" class="secondary">保存语气模板</button>
+        </section>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>向量知识库</h2>
+          <p class="hint">可粘贴商品资料、售后政策、活动说明、案例文案。配置 embedding 后会生成向量；未配置时会保存文档并降级为关键词召回。</p>
+          <label>文档标题<input id="docTitle" placeholder="云朵沙发商品资料"></label>
+          <label>文档类型<select id="docSource"><option value="product">商品资料</option><option value="policy">售后政策</option><option value="case">案例文案</option><option value="manual">手动录入</option></select></label>
+          <label>文档内容<textarea id="docContent" rows="8"></textarea></label>
+          <button id="saveDocBtn">加入知识库</button>
+          <div id="docList" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h2>平台接入配置</h2>
+          <div id="platformList" class="platform-list"></div>
+          <p class="hint">当前是模拟接入闭环。真实小红书/抖音自动回复需要开放平台或商家后台审核通过后填写正式凭据。</p>
+        </section>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>模拟平台消息</h2>
+          <label>平台<select id="simPlatform"><option value="xiaohongshu">小红书</option><option value="douyin">抖音</option></select></label>
+          <label>客户昵称<input id="simCustomer" value="本地客户A"></label>
+          <label>客户消息<textarea id="simMessage" rows="5">小红书看到你家沙发，客厅3米，周末能到店看吗？</textarea></label>
+          <button id="simulateBtn">模拟消息进入</button>
+          <pre id="simResult" class="result"></pre>
+        </section>
+
+        <section class="card">
+          <h2>对话历史</h2>
+          <button id="refreshConversationsBtn" class="secondary">刷新历史</button>
+          <div id="conversationList" class="list"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

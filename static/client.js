@@ -448,33 +448,63 @@ function buildHandoffSteps() {
 async function runConsole() {
   const platformName = channels.find((item) => item.id === state.activePlatform)?.name || "当前渠道";
   const message = $("#consoleMessage").value;
+  prepareConversationRun(message);
   setModelStatus("#consoleStatus", "is-loading", "正在调用后端大模型...");
   setButtonBusy("#consoleRun", true, "处理中...");
-  const result = await getAgentResult({ platform: state.activePlatform, message, statusSelector: "#consoleStatus" });
-  renderConsoleResult(result, platformName);
-  setButtonBusy("#consoleRun", false, "让智能体处理");
+  try {
+    const result = await getAgentResult({ platform: state.activePlatform, message, statusSelector: "#consoleStatus" });
+    await renderConsoleResult(result, platformName);
+  } finally {
+    setButtonBusy("#consoleRun", false, "让智能体处理");
+  }
 }
 
-function renderConsoleResult(result, platformName) {
+function prepareConversationRun(message) {
+  $("#consoleCustomerBubble").textContent = message || "客户还没有输入消息。";
+  $("#consoleReply").textContent = "";
+  $("#agentThinking").hidden = false;
+  $("#consoleRisk").textContent = "处理中";
+  $("#consoleRisk").className = "risk-pill is-processing";
+  $("#consoleIntent").textContent = "正在识别客户意图";
+  $("#consoleAction").textContent = "正在匹配门店知识库";
+  $("#consoleHandoff").textContent = "正在判断是否需要老板介入";
+  setTimelinePhase("platform");
+}
+
+async function renderConsoleResult(result, platformName) {
+  $("#agentThinking").hidden = true;
   $("#consoleRisk").textContent = result.risk;
   $("#consoleRisk").className = `risk-pill ${riskClass(result.risk)}`;
   $("#consoleIntent").textContent = `${platformName} · ${result.intent}`;
   $("#consoleAction").textContent = result.action;
-  $("#consoleReply").textContent = result.reply;
   $("#consoleHandoff").textContent = result.handoff;
   $("#previewReply").textContent = result.reply;
   state.lastResult = result;
+  setTimelinePhase("reply");
+  await typeText("#consoleReply", result.reply, 16);
   updateAll();
+}
+
+function setTimelinePhase(activePhase) {
+  const order = ["platform", "knowledge", "risk", "reply"];
+  const activeIndex = order.indexOf(activePhase);
+  document.querySelectorAll("#consoleTimeline span").forEach((item) => {
+    const phaseIndex = order.indexOf(item.dataset.phase);
+    item.classList.toggle("is-done", phaseIndex < activeIndex);
+    item.classList.toggle("is-active", phaseIndex === activeIndex);
+  });
 }
 
 async function getAgentResult({ platform, message, statusSelector }) {
   const localResult = analyzeMessage(message);
   try {
+    setTimelinePhase("knowledge");
     const response = await fetch("/api/customer-service-agent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildAgentPayload(platform, message))
     });
+    setTimelinePhase("risk");
     const data = await response.json().catch(() => ({}));
     if (response.ok && data.ok && data.result) {
       setModelStatus(statusSelector, "is-live", "已调用大模型：" + (data.model || "DeepSeek"));
@@ -516,6 +546,16 @@ function setButtonBusy(selector, busy, label) {
   if (!button) return;
   button.disabled = busy;
   button.textContent = label;
+}
+
+async function typeText(selector, text, speed = 18) {
+  const node = $(selector);
+  if (!node) return;
+  node.textContent = "";
+  for (const char of text) {
+    node.textContent += char;
+    await new Promise((resolve) => setTimeout(resolve, speed));
+  }
 }
 
 async function copyConsoleReply() {

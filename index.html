@@ -239,27 +239,62 @@
               <textarea id="consoleMessage">小红书看到你家沙发，想问下小户型能不能放？我家客厅宽3米，周末可以到店看吗？</textarea>
             </label>
             <button class="primary-button" id="consoleRun">让智能体处理</button>
+            <div class="console-note">
+              <strong>老板只做一件事</strong>
+              <p>把客户在微信、小红书、抖音里的原话复制进来，先让智能体生成草稿，再人工确认发送。</p>
+            </div>
           </section>
           <section class="console-output">
-            <div class="result-topline">
-              <span class="risk-pill" id="consoleRisk">待处理</span>
-              <strong id="consoleIntent">等待客户消息</strong>
+            <div class="agent-console-head">
+              <div>
+                <p class="eyebrow">AI 客服对话页</p>
+                <h3>同城家居客服智能体</h3>
+                <span id="consoleStatus" class="model-status">等待客户消息</span>
+              </div>
+              <span class="agent-live-dot">在线</span>
             </div>
-            <dl>
+
+            <div class="agent-timeline" id="consoleTimeline">
+              <span data-phase="platform">识别平台</span>
+              <span data-phase="knowledge">召回知识库</span>
+              <span data-phase="risk">判断风险</span>
+              <span data-phase="reply">生成回复</span>
+            </div>
+
+            <div class="conversation-panel" id="conversationStream">
+              <article class="chat-bubble customer-bubble">
+                <small>客户消息</small>
+                <p id="consoleCustomerBubble">小红书看到你家沙发，想问下小户型能不能放？我家客厅宽3米，周末可以到店看吗？</p>
+              </article>
+              <article class="chat-bubble agent-bubble">
+                <div class="bubble-head">
+                  <small>智能体回复草稿</small>
+                  <span class="risk-pill" id="consoleRisk">待处理</span>
+                </div>
+                <p id="consoleReply">这里会像真实客服一样逐字生成回复。点击“让智能体处理”，老板就能看到它如何判断客户意图、调用知识库并产出可复制话术。</p>
+                <div class="typing-indicator" id="agentThinking" hidden>
+                  <span></span><span></span><span></span>
+                  <em>正在读取门店资料、商品知识库和平台语气...</em>
+                </div>
+              </article>
+            </div>
+
+            <div class="agent-decision-grid">
               <div>
-                <dt>客服动作</dt>
-                <dd id="consoleAction">选择平台并生成结果</dd>
+                <span>客户意图</span>
+                <strong id="consoleIntent">等待客户消息</strong>
               </div>
               <div>
-                <dt>可复制回复</dt>
-                <dd id="consoleReply">这里会生成客服可以发给客户的话。</dd>
+                <span>客服动作</span>
+                <strong id="consoleAction">选择平台并生成结果</strong>
               </div>
               <div>
-                <dt>老板提醒</dt>
-                <dd id="consoleHandoff">高风险时会提示转人工。</dd>
+                <span>老板提醒</span>
+                <strong id="consoleHandoff">高风险时会提示转人工。</strong>
               </div>
-            </dl>
-            <button class="secondary-button" id="copyConsoleReply">复制回复</button>
+            </div>
+
+            <button class="secondary-button" id="copyConsoleReply">复制智能体回复</button>
           </section>
         </div>
 
